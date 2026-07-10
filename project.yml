@@ -1,0 +1,74 @@
+name: RideGuard
+options:
+  bundleIdPrefix: com.rideguard
+  deploymentTarget:
+    iOS: "16.2"
+  createIntermediateGroups: true
+  groupSortPosition: top
+
+settings:
+  base:
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    SWIFT_VERSION: "5.0"
+    CODE_SIGN_STYLE: Automatic
+    IPHONEOS_DEPLOYMENT_TARGET: "16.2"
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    GENERATE_INFOPLIST_FILE: NO
+
+targets:
+  RideGuard:
+    type: application
+    platform: iOS
+    sources:
+      - path: RideGuard
+      - path: Shared
+    settings:
+      base:
+        INFOPLIST_FILE: RideGuard/Resources/Info.plist
+        PRODUCT_BUNDLE_IDENTIFIER: com.rideguard.app
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        ENABLE_PREVIEWS: YES
+        TARGETED_DEVICE_FAMILY: "1"
+    dependencies:
+      - target: RideGuardWidgetExtension
+
+  RideGuardWidgetExtension:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: RideGuardWidget
+      - path: Shared
+    settings:
+      base:
+        INFOPLIST_FILE: RideGuardWidget/Info.plist
+        PRODUCT_BUNDLE_IDENTIFIER: com.rideguard.app.widget
+        ENABLE_PREVIEWS: YES
+        TARGETED_DEVICE_FAMILY: "1"
+        SKIP_INSTALL: YES
+
+  RideGuardTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: RideGuardTests
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.rideguard.app.tests
+        GENERATE_INFOPLIST_FILE: YES
+    dependencies:
+      - target: RideGuard
+
+schemes:
+  RideGuard:
+    build:
+      targets:
+        RideGuard: all
+        RideGuardWidgetExtension: all
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - RideGuardTests
